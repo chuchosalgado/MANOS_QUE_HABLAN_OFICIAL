@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manos que Hablan - Diseño Claro Elegante</title>
+
+<style>
+:root{
+  --turquesa:#00bcd4;
+  --turquesa2:#0097a7;
+  --azul:#1e88e5;
+  --bg1:#f7fbff;
+  --bg2:#eaf3ff;
+  --card:rgba(255,255,255,0.85);
+  --border:rgba(0,0,0,0.08);
+  --text:rgba(0,0,0,0.85);
+  --muted:rgba(0,0,0,0.6);
+}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  overflow-x:hidden;
+  display:flex;
+}
+
+/* ===== PARTÍCULAS ===== */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+  opacity:0.4;
+}
+
+/* ===== SIDEBAR IZQUIERDA (PC) ===== */
+.sidebar{
+  width:250px;
+  min-height:100vh;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(14px);
+  border-right:1px solid var(--border);
+  padding:20px 15px;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:200;
+  box-shadow:5px 0 20px rgba(0,0,0,0.08);
+}
+
+.sidebar h1{
+  text-align:center;
+  font-size:18px;
+  color:var(--turquesa2);
+  margin-bottom:20px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.sidebar button{
+  width:100%;
+  background:rgba(0,188,212,0.07);
+  border:1px solid rgba(0,188,212,0.25);
+  color:var(--text);
+  padding:12px;
+  margin:8px 0;
+  cursor:pointer;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:bold;
+  transition:0.25s;
+  text-align:left;
+}
+
+.sidebar button:hover{
+  background:rgba(0,188,212,0.2);
+  border:1px solid rgba(0,188,212,0.6);
+  box-shadow:0 0 15px rgba(0,188,212,0.25);
+}
+
+.sidebar button.activeBtn{
+  background:linear-gradient(90deg, rgba(0,188,212,0.35), rgba(30,136,229,0.25));
+  border:1px solid rgba(0,188,212,0.8);
+  box-shadow:0 0 18px rgba(0,188,212,0.25);
+}
+
+/* ===== CONTENIDO ===== */
+.main{
+  margin-left:250px;
+  width:calc(100% - 250px);
+  padding:30px;
+}
+
+/* ===== SECCIONES ===== */
+.section{
+  display:none;
+  max-width:950px;
+  margin:auto;
+  padding:40px;
+  border-radius:20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  box-shadow:0 10px 35px rgba(0,0,0,0.12);
+  animation: fade 0.5s ease-in-out;
+}
+
+.active{
+  display:block;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== TITULOS ===== */
+.titulo-principal{
+  font-size:48px;
+  color:var(--turquesa2);
+  margin-bottom:10px;
+  font-weight:bold;
+}
+
+.subtitulo{
+  font-size:20px;
+  margin-top:10px;
+  color:var(--azul);
+  min-height:30px;
+  font-weight:bold;
+}
+
+.descripcion{
+  max-width:700px;
+  margin:15px auto;
+  font-size:17px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* ===== TARJETAS ===== */
+.card{
+  border:1px solid rgba(0,188,212,0.3);
+  margin:15px auto;
+  padding:18px;
+  max-width:700px;
+  border-radius:16px;
+  background:rgba(0,188,212,0.05);
+  box-shadow:0 0 10px rgba(0,188,212,0.1);
+  transition:0.3s;
+  color:var(--text);
+}
+
+.card:hover{
+  transform:scale(1.02);
+  box-shadow:0 0 18px rgba(0,188,212,0.25);
+  border:1px solid rgba(0,188,212,0.7);
+}
+
+/* ===== BOTONES ===== */
+.btn{
+  background:linear-gradient(90deg, var(--turquesa), var(--azul));
+  border:none;
+  color:white;
+  padding:12px 26px;
+  cursor:pointer;
+  border-radius:14px;
+  margin-top:15px;
+  font-size:15px;
+  font-weight:bold;
+  transition:0.3s;
+  box-shadow:0 8px 18px rgba(0,188,212,0.25);
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(0,188,212,0.35);
+}
+
+/* ===== IMÁGENES ===== */
+.holograma{
+  width:280px;
+  margin-top:20px;
+  border-radius:18px;
+  border:1px solid rgba(0,0,0,0.08);
+  animation: flotar 4s ease-in-out infinite;
+  transition:0.5s;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+@keyframes flotar{
+  0%{ transform:translateY(0px); }
+  50%{ transform:translateY(-10px); }
+  100%{ transform:translateY(0px); }
+}
+
+.holograma:hover{
+  transform: scale(1.07);
+}
+
+/* ===== CARRITO ===== */
+.form-box{
+  max-width:520px;
+  margin:20px auto;
+  text-align:left;
+  background:rgba(255,255,255,0.9);
+  padding:25px;
+  border-radius:18px;
+  border:1px solid rgba(0,0,0,0.08);
+  box-shadow:0 0 20px rgba(0,188,212,0.15);
+}
+
+.form-box label{
+  display:block;
+  margin-top:12px;
+  color:var(--turquesa2);
+  font-weight:bold;
+}
+
+.form-box input{
+  width:100%;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid rgba(0,188,212,0.5);
+  background:white;
+  color:black;
+  margin-top:6px;
+  font-size:15px;
+}
+
+.total-box{
+  margin-top:18px;
+  padding:15px;
+  border-radius:16px;
+  border:1px solid rgba(0,188,212,0.7);
+  box-shadow:0 0 15px rgba(0,188,212,0.2);
+  font-size:18px;
+  text-align:center;
+  background:rgba(0,188,212,0.06);
+}
+
+.total-box span{
+  color:var(--azul);
+  font-weight:bold;
+}
+
+/* ===== SOPORTE ===== */
+.soporte-links{
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.soporte-links a{
+  text-decoration:none;
+  padding:12px 18px;
+  border-radius:14px;
+  border:1px solid rgba(0,188,212,0.7);
+  background:rgba(0,188,212,0.06);
+  color:var(--text);
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.soporte-links a:hover{
+  background:rgba(0,188,212,0.18);
+  box-shadow:0 0 18px rgba(0,188,212,0.25);
+}
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  color:white;
+  padding:14px 18px;
+  border-radius:50px;
+  font-weight:bold;
+  text-decoration:none;
+  box-shadow:0 0 20px rgba(0,0,0,0.25);
+  z-index:999;
+  transition:0.3s;
+}
+
+.whatsapp-float:hover{
+  transform:scale(1.06);
+}
+
+/* ===== RESPONSIVE PARA TELÉFONO ===== */
+@media(max-width:850px){
+  body{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    height:auto;
+    min-height:auto;
+    position:fixed;
+    top:0;
+    left:0;
+    border-right:none;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    overflow-x:auto;
+    z-index:999;
+  }
+
+  .sidebar h1{
+    font-size:15px;
+    margin:0;
+    white-space:nowrap;
+    padding:0 10px;
+  }
+
+  .sidebar button{
+    width:auto;
+    flex:0 0 auto;
+    margin:0;
+    font-size:13px;
+    padding:10px 12px;
+    white-space:nowrap;
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+    padding:15px;
+    padding-top:110px;
+  }
+
+  .section{
+    padding:25px;
+  }
+
+  .titulo-principal{
+    font-size:32px;
+  }
+
+  .descripcion{
+    font-size:15px;
+  }
+
+  .holograma{
+    width:220px;
+  }
+
+  .form-box{
+    padding:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h1>MANOS QUE HABLAN</h1>
+
+  <button class="activeBtn" onclick="showSection('inicio', this)">🏠 Inicio</button>
+  <button onclick="showSection('producto', this)">🧤 Producto</button>
+  <button onclick="showSection('funciones', this)">⚙️ Funciones</button>
+  <button onclick="showSection('lsm', this)">🤟 LSM</button>
+  <button onclick="showSection('carrito', this)">🛒 Carrito</button>
+  <button onclick="showSection('soporte', this)">🛠️ Soporte</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- INICIO -->
+  <section id="inicio" class="section active">
+    <h2 class="titulo-principal">MANOS QUE HABLAN</h2>
+
+    <img class="holograma" src="https://tse1.mm.bing.net/th/id/OIP.PS70_EPWs1hU31a3KcbuXAHaHa?pid=Api&P=0&h=180">
+
+    <p class="subtitulo" id="textoDinamico">
+      Tecnología que rompe barreras de comunicación
+    </p>
+
+    <p class="descripcion">
+      Un guante inteligente que traduce Lengua de Señas Mexicana a texto en tiempo real
+      utilizando sensores e inteligencia artificial.
+    </p>
+
+    <button class="btn" onclick="showSection('producto', document.querySelectorAll('.sidebar button')[1])">
+      Descubrir el Proyecto
+    </button>
+  </section>
+
+  <!-- PRODUCTO -->
+  <section id="producto" class="section">
+    <h2 style="color:var(--turquesa2);">🧤 Guante Inteligente</h2>
+    <img class="holograma" src="https://tse2.mm.bing.net/th/id/OIP.QedHvTuFMHctNoZGTiO2EwHaEL?pid=Api&P=0&h=180">
+    <p class="descripcion">Precio: <b>$1,199 MXN</b></p>
+  </section>
+
+  <!-- FUNCIONES -->
+  <section id="funciones" class="section">
+    <h2 style="color:var(--turquesa2);">⚙️ Funciones</h2>
+    <div class="card">Traducción en tiempo real de señas a texto.</div>
+    <div class="card">Conectividad Bluetooth.</div>
+    <div class="card">Entrenamiento con IA.</div>
+    <div class="card">Memoria integrada.</div>
+  </section>
+
+  <!-- LSM -->
+  <section id="lsm" class="section">
+    <h2 style="color:var(--turquesa2);">🤟 Lengua de Señas Mexicana (LSM)</h2>
+
+    <img class="holograma" src="https://i.pinimg.com/originals/6f/67/78/6f67780a82fd1fabafd5401f4dd2449d.jpg">
+
+    <div class="card">La LSM es la lengua natural de la comunidad sorda en México.</div>
+    <div class="card">Fue reconocida oficialmente en 2005 como lengua nacional.</div>
+    <div class="card">Utiliza manos, expresiones faciales y corporales.</div>
+    <div class="card">Cada país tiene su propia lengua de señas.</div>
+  </section>
+
+  <!-- CARRITO -->
+  <section id="carrito" class="section">
+    <h2 style="color:var(--turquesa2);">🛒 Carrito de Compras</h2>
+
+    <div class="form-box">
+      <p style="font-weight:bold; font-size:16px; color:var(--azul);">
+        Producto:  - $1199 MXN
+      </p>
+
+      <label for="unidades">Unidades:</label>
+      <input type="number" id="unidades" value="1" min="1">
+
+      <button class="btn" onclick="calcularTotal()">Calcular Total</button>
+
+      <div class="total-box">
+        Total: <span id="total">$0 MXN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOPORTE -->
+  <section id="soporte" class="section">
+    <h2 style="color:var(--turquesa2);">🛠️ Soporte Técnico</h2>
+
+    <p class="descripcion">
+      Si necesitas ayuda, puedes contactarnos directamente por llamada o WhatsApp.
+    </p>
+
+    <div class="soporte-links">
+      <a href="tel:7226193559">📞 Llamar: 7226193559</a>
+      <a href="https://wa.me/527226193559" target="_blank">💬 WhatsApp</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-float" href="https://wa.me/527226193559" target="_blank">
+  💬 WhatsApp
+</a>
+
+<script>
+/* Cambio de secciones */
+function showSection(id, btn){
+  let sections = document.querySelectorAll('.section');
+  sections.forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  let botones = document.querySelectorAll('.sidebar button');
+  botones.forEach(b => b.classList.remove('activeBtn'));
+  btn.classList.add('activeBtn');
+}
+
+/* Texto dinámico */
+const frases = [
+  "Tecnología que rompe barreras de comunicación",
+  "Innovación para la inclusión social",
+  "Traduciendo la Lengua de Señas Mexicana",
+  "Un mundo más accesible para todos"
+];
+
+let i = 0;
+setInterval(() => {
+  document.getElementById("textoDinamico").innerText = frases[i];
+  i = (i + 1) % frases.length;
+}, 3000);
+
+/* Calcular carrito (precio fijo 1199) */
+function calcularTotal(){
+  let precio = 1199;
+  let unidades = parseInt(document.getElementById("unidades").value);
+
+  if(isNaN(unidades) || unidades < 1){
+    alert("Ingresa una cantidad válida.");
+    return;
+  }
+
+  let total = precio * unidades;
+  document.getElementById("total").innerText = "$" + total + " MXN";
+}
+
+/* Partículas */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+for(let i=0;i<80;i++){
+  particlesArray.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*3,
+    speedX:(Math.random()-0.5),
+    speedY:(Math.random()-0.5)
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00bcd4";
+
+  particlesArray.forEach(p=>{
+    p.x+=p.speedX;
+    p.y+=p.speedY;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize", ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
